@@ -65,7 +65,13 @@ export async function getPostBySlug(slug: string): Promise<Post> {
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkMath)
-    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(remarkRehype, {
+      allowDangerousHtml: true,
+      footnoteLabel: "注释",
+      footnoteLabelProperties: {},
+      footnoteBackLabel: (index, reuse) =>
+        `返回正文中注释 ${index + 1} 的第 ${reuse} 处引用`,
+    })
     .use(rehypeKatex)
     .use(rehypeStringify, { allowDangerousHtml: true })
     .process(content);
