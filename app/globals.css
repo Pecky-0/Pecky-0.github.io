@@ -8,11 +8,11 @@
 
 :root {
   --background: #f2f4f9;
-  --foreground: #3d4458;
+  --foreground: #202634;
   --surface: #fcfdff;
-  --muted: #69758b;
+  --muted: #495469;
   --line: #dce1ed;
-  --accent: #6876a9;
+  --accent: #495889;
   --accent-soft: #e9edf7;
   --card-shadow: 0 2px 3px rgb(61 68 88 / 2%), 0 7px 22px rgb(125 143 185 / 6%);
 }
@@ -20,9 +20,9 @@
 /* next-themes 切到深色时（html.dark），body 背景文字同步变黑 */
 .dark {
   --background: #1b2028;
-  --foreground: #e4edf5;
+  --foreground: #f1f4f8;
   --surface: #252c36;
-  --muted: #a1aec1;
+  --muted: #bdc8d8;
   --line: #394351;
   --accent: #b8c4e8;
   --accent-soft: #303a50;
@@ -32,7 +32,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-serif: "Songti SC", "SimSun", "Noto Serif CJK SC", "Noto Serif SC",
+    "Source Han Serif SC", Georgia, serif;
   --font-mono: var(--font-geist-mono);
 }
 
@@ -50,9 +51,8 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family:
-    "Montserrat", var(--font-geist-sans), "PingFang SC", "Hiragino Sans GB",
-    "Microsoft YaHei", system-ui, sans-serif;
+  @apply font-serif;
+  font-weight: 500;
 }
 
 ::selection {
@@ -104,6 +104,19 @@ body {
 }
 
 /* 文章排版（prose 微调，借鉴参考站 docs 风格） */
+.prose {
+  color: var(--foreground);
+}
+
+/* 系统宋体可能只有常规字重，轻微描边让细横画也清楚。 */
+:where(.profile-note, .profile-description, .link-description, .prose p, .prose li) {
+  -webkit-text-stroke: 0.18px currentColor;
+}
+
+.prose :where(code, .katex) {
+  -webkit-text-stroke: 0;
+}
+
 .prose h2 {
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--border-color, #e5e7eb);
@@ -116,7 +129,6 @@ body {
   border-left-width: 4px;
   font-style: normal;
   color: var(--foreground);
-  opacity: 0.75;
 }
 
 /* 独立成段的图片转成 figure（见 lib/posts.ts），图注为图片下方的小字居中说明 */
@@ -131,7 +143,7 @@ body {
   margin-top: 0.75rem;
   text-align: center;
   font-size: 0.875rem;
-  color: var(--color-neutral-500);
+  color: var(--muted);
 }
 
 /* Restrained link-hub styling: keep the original profile and category structure. */
@@ -157,7 +169,7 @@ body {
 }
 .profile-name { margin-top: 25px; font-size: 36px; line-height: 1.2; font-weight: 650; letter-spacing: -.045em; }
 .profile-note { margin-top: 13px; color: var(--accent); font-size: 15px; line-height: 1.7; }
-.profile-description { margin-top: 22px; max-width: 300px; font-size: 15px; line-height: 1.9; color: var(--muted); text-wrap: pretty; }
+.profile-description { margin-top: 22px; max-width: 300px; font-size: 16px; line-height: 1.9; color: var(--foreground); text-wrap: pretty; }
 .link-groups { display: grid; gap: 30px; }
 .category-research { --category-color: #6b8daf; --category-bg: #e7eef6; --category-rule: #a5bbd2; }
 .category-hobby { --category-color: #9680a8; --category-bg: #eee8f3; --category-rule: #c3aed1; }
